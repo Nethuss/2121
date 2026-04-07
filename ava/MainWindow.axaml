@@ -1,0 +1,66 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="ava.MainWindow"
+        x:CompileBindings="False"
+         Icon="avares://ava/Images/Main.ico"
+        WindowState="Maximized"
+        Title="ava">
+    <Grid Margin="10" RowDefinitions="Auto, *, Auto">
+
+         <StackPanel Grid.Row="0">
+			<TextBox Name="Search" TextChanged="SearchChange"></TextBox>
+             <ComboBox Name="StatusFilter" SelectionChanged="FilterStatusChanged" SelectedIndex="0">
+                 <ComboBoxItem>Все</ComboBoxItem>
+				 <ComboBoxItem>В прокате</ComboBoxItem>
+                 <ComboBoxItem>Новая</ComboBoxItem>
+                 <ComboBoxItem>Закрыта</ComboBoxItem>
+             </ComboBox>
+
+             <Button Click="SortById">Сортировка по айди</Button>
+        </StackPanel>
+
+        <ListBox Grid.Row="1" Name="Orders">
+
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="Auto,Auto">
+                         <Image Grid.Column="0" Height="120" Width="120" Source="{Binding Image}">
+							
+
+                        </Image>
+                        <Grid Grid.Column="1" RowDefinitions="*, *, *">
+                        
+                        <TextBlock Grid.Row="0" Text="{Binding Id}"></TextBlock>
+                    <TextBlock Grid.Row="1" Text="{Binding Order_Code}"></TextBlock>
+                            <Border Grid.Row="2" Background="{Binding Color}">
+                    <TextBlock Text="{Binding Status}"></TextBlock>
+                                </Border>
+                        </Grid>
+                    
+                       
+                         </Grid>
+                </DataTemplate>
+				
+            </ListBox.ItemTemplate>
+			
+
+        </ListBox>
+
+        <StackPanel Grid.Row="2">
+            <Button Click="Create">Создать</Button>
+    <Button Click="Edit">Редактировать</Button>
+    <Button Click="Delete">Удалить</Button>
+			<Button Click="Next">
+				Вперед
+            </Button>
+            <Button Click="Prev">
+				Назад
+            </Button>
+        </StackPanel>
+		
+
+    </Grid>
+</Window>
